@@ -1,65 +1,85 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { Sparkles, Heart, Skull, Gift } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-background via-background to-christmas-green/10">
+      <Header />
+
+      <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8 space-y-16">
+        {/* Hero Section */}
+        <section className="text-center max-w-3xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-700">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-christmas-gold mb-4">
+            <Sparkles className="w-4 h-4" />
+            <span>The AI Christmas Confessional</span>
+          </div>
+          
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white drop-shadow-lg">
+            They’ve done a lot this year.{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-christmas-red to-christmas-gold">
+              Let’s match their energy.
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          
+          <p className="text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
+            Tell me what they did for you (and to you). I’ll suggest the perfect
+            Christmas gift – from heartfelt to hilariously stupid.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+          <div className="pt-4">
+            <Link href="/quiz">
+              <Button size="lg" className="text-lg px-8 py-6 h-auto shadow-christmas-red/20 shadow-2xl hover:scale-105 transition-transform">
+                Start Gift Quiz
+              </Button>
+            </Link>
+          </div>
+        </section>
+
+        {/* Features / How it works */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl w-full px-4">
+          <FeatureCard
+            icon={<Heart className="w-8 h-8 text-christmas-red" />}
+            title="Tell us what they did"
+            description="The good, the bad, and the ugly. We want the full tea on your relationship this year."
+          />
+          <FeatureCard
+            icon={<Sparkles className="w-8 h-8 text-christmas-gold" />}
+            title="We read their karma"
+            description="Our AI analyzes the vibes to determine if they deserve luxury or a lump of coal."
+          />
+          <FeatureCard
+            icon={<Gift className="w-8 h-8 text-christmas-green" />}
+            title="Get perfect ideas"
+            description="Receive 3-6 tailored suggestions ranging from 'aww, sweet' to 'petty but playful'."
+          />
+        </section>
       </main>
+
+      <Footer />
     </div>
+  );
+}
+
+function FeatureCard({
+  icon,
+  title,
+  description,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}) {
+  return (
+    <Card className="bg-white/5 border-white/10 hover:bg-white/10 transition-colors">
+      <CardContent className="p-6 flex flex-col items-center text-center space-y-4">
+        <div className="p-3 rounded-2xl bg-white/5">{icon}</div>
+        <h3 className="text-xl font-semibold text-white">{title}</h3>
+        <p className="text-white/60 leading-relaxed">{description}</p>
+      </CardContent>
+    </Card>
   );
 }
