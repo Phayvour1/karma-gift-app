@@ -37,9 +37,9 @@ export function Step3BadDeeds({ data, updateFields }: StepProps) {
           />
         </div>
 
-        <div className="space-y-4 pt-4 border-t border-white/10">
-          <Label>Overall Karma Score</Label>
-          <div className="px-2">
+        <div className="space-y-6 pt-6 border-t border-white/10">
+          <Label className="text-lg font-bold text-white">Overall Karma Score</Label>
+          <div className="px-2 py-4 bg-white/5 rounded-xl border border-white/10">
             <Slider
               min={-5}
               max={5}
@@ -48,11 +48,14 @@ export function Step3BadDeeds({ data, updateFields }: StepProps) {
               onChange={(e) => updateFields({ karmaScore: parseInt(e.target.value) })}
               label="Karma Meter"
               valueLabel={getKarmaLabel(data.karmaScore)}
+              className="py-4"
             />
           </div>
-          <p className="text-center text-sm text-christmas-gold font-medium mt-2">
-            {getKarmaLabel(data.karmaScore)}
-          </p>
+          <div className="text-center">
+            <p className="text-2xl font-black text-christmas-gold uppercase tracking-wider drop-shadow-md">
+              {getKarmaLabel(data.karmaScore)}
+            </p>
+          </div>
         </div>
       </CardContent>
     </Card>

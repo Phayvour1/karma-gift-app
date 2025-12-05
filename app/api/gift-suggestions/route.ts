@@ -29,8 +29,17 @@ export async function POST(req: Request) {
   try {
     const payload: GiftQuizPayload = await req.json();
 
+    const BUDGET_MAPPING: Record<string, string> = {
+      under_20: "Under ₦5,000",
+      "20_50": "₦5,000 - ₦20,000",
+      "50_100": "₦20,000 - ₦100,000",
+      over_100: "Over ₦100,000",
+    };
+
+    const budgetText = BUDGET_MAPPING[payload.budget] || payload.budget;
+
     const prompt = `
-      You are a playful, slightly chaotic Christmas Gift Advisor.
+      You are a hilarious, no-nonsense Nigerian Christmas Gift Advisor. 🇳🇬
       
       Recipient: ${payload.recipientName} (${payload.relationship})
       Age: ${payload.ageRange}
@@ -40,17 +49,20 @@ export async function POST(req: Request) {
       Bad things they did: ${payload.badThings}
       Karma Score (-5 to +5): ${payload.karmaScore}
       
-      Budget: ${payload.budget}
+      Budget: ${budgetText}
       Desired Tone: ${payload.tonePreference}
       Keep it Kind: ${payload.keepKind}
       
       Task: Generate 3-6 gift suggestions based on their "karma" this year.
       
       Guidelines:
-      - If Karma is low and Tone is "petty", suggest safe but annoying gifts (e.g. a puzzle with one piece missing, a donation in their name to a cause they dislike but can't publicly hate).
-      - If Karma is high and Tone is "heartfelt", suggest meaningful, personal gifts.
+      - **Persona**: Speak with Nigerian flair! Use Pidgin English phrases (e.g., "Omo", "Dey play", "Sapa", "Wahala", "Jaiye", "Detty December") but keep it readable. Be expressive and dramatic.
+      - **Context**: Make suggestions culturally relevant to Nigeria (e.g., Jollof rice, Generator, Lagos traffic, Owambe, Ankara, Chin-chin, Airtime).
+      - **Practicality**: PRIORITIZE gifts that are actually buyable or practical. Even funny gifts should be physical items if possible.
+      - If Karma is low and Tone is "petty", suggest safe but annoying gifts (e.g., Empty ice cream tub with stew inside, fake alert, N50 airtime).
+      - If Karma is high and Tone is "heartfelt", suggest meaningful gifts (e.g., Bag of Rice, customized throw pillow, spa date for Lekki traffic stress).
       - If Tone is "stupid", suggest funny/gag gifts.
-      - ALWAYS respect the "Keep it Kind" flag. If true, never suggest anything actually hurtful or abusive.
+      - ALWAYS respect the "Keep it Kind" flag.
       - Price range should match the budget.
       
       Return a JSON object with a "suggestions" array.
@@ -71,28 +83,28 @@ export async function POST(req: Request) {
     return Response.json({
       suggestions: [
         {
-          title: "Premium Lump of Coal",
-          description: "High-grade anthracite for the naughty list VIPs. Burns hot, just like your disappointment.",
+          title: "Empty Ice Cream Bowl (With Stew)",
+          description: "The ultimate Nigerian betrayal. Looks like vanilla, smells like Egusi.",
           tone: "petty",
-          price_range: "$10-15",
+          price_range: "₦0",
           effort_level: "low",
-          reasoning: "Karma score indicated a need for reflection. Plus, it's practical!",
+          reasoning: "They need to learn that not everything that glitters is gold.",
         },
         {
-          title: "The 'I Tried' Participation Trophy",
-          description: "A shiny gold plastic trophy for simply existing another year.",
+          title: "Chin-Chin That Can Break Teeth",
+          description: "Rock-hard fried dough. Tasty but dangerous. Dental plan not included.",
           tone: "stupid",
-          price_range: "$15-20",
+          price_range: "₦2,000",
           effort_level: "low",
-          reasoning: "Perfect for someone who needs a morale boost but hasn't earned a real reward.",
+          reasoning: "For the strong-jawed friend who talks too much.",
         },
         {
-          title: "Handwritten 'Coupon' Book",
-          description: "Coupons for 'One Free Hug', 'Dishwashing Duty', and 'Listening to your Rant'.",
+          title: "Full Bag of Rice (50kg)",
+          description: "The supreme currency of love in this economy. Better than Bitcoin.",
           tone: "heartfelt",
-          price_range: "$0",
+          price_range: "₦80,000+",
           effort_level: "high",
-          reasoning: "Budget-friendly and personal. Shows you care with time, not money.",
+          reasoning: "You really love this person. This is a marriage proposal level gift.",
         },
       ]
     });

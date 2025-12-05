@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
+import { SnowEffect } from "@/components/SnowEffect";
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -22,6 +24,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} antialiased bg-background text-foreground min-h-screen flex flex-col`}
       >
+        <SnowEffect />
         {children}
       </body>
     </html>

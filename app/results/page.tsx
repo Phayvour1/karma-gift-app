@@ -144,25 +144,32 @@ export default function ResultsPage() {
                     <Badge variant="gold">{gift.tone}</Badge>
                     <span className="text-xs text-white/50 font-mono">{gift.price_range}</span>
                   </div>
-                  <CardTitle className="text-xl">{gift.title}</CardTitle>
+                  <CardTitle className="text-2xl font-black leading-tight">{gift.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-1 space-y-4">
                   <p className="text-white/80 text-sm leading-relaxed">
                     {gift.description}
                   </p>
                   <div className="bg-black/20 p-3 rounded-lg">
-                    <p className="text-xs text-white/50 italic">
-                      "{gift.reasoning}"
+                    <p className="text-[10px] text-white/40 italic uppercase tracking-wide">
+                      Why: "{gift.reasoning}"
                     </p>
                   </div>
                 </CardContent>
-                <CardFooter className="pt-4 border-t border-white/10">
+                <CardFooter className="pt-4 border-t border-white/10 flex flex-col gap-2">
                   <Button 
-                    className="w-full bg-christmas-green hover:bg-green-800"
+                    className="w-full bg-white text-black hover:bg-white/90 font-bold"
+                    onClick={() => window.open(`https://www.google.com/search?q=${encodeURIComponent(gift.title + " buy online Nigeria")}`, "_blank")}
+                  >
+                    Order Directly 🛒
+                  </Button>
+                  <Button 
+                    variant="ghost"
+                    className="w-full text-christmas-green hover:text-green-400 hover:bg-green-900/20"
                     onClick={() => handleSave(gift)}
                   >
                     <Save className="w-4 h-4 mr-2" />
-                    This is the one
+                    Save to History
                   </Button>
                 </CardFooter>
               </Card>

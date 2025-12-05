@@ -12,10 +12,10 @@ interface StepProps {
 
 export function Step4BudgetTone({ data, updateFields }: StepProps) {
   const budgets = [
-    { value: "under_20", label: "Under $20", desc: "Stocking stuffer" },
-    { value: "20_50", label: "$20 - $50", desc: "Thoughtful gift" },
-    { value: "50_100", label: "$50 - $100", desc: "Generous" },
-    { value: "over_100", label: "$100+", desc: "Splurge" },
+    { value: "under_20", label: "Under ₦5k", desc: "Sapa friendly" },
+    { value: "20_50", label: "₦5k - ₦20k", desc: "Thoughtful gift" },
+    { value: "50_100", label: "₦20k - ₦100k", desc: "Odogwu level" },
+    { value: "over_100", label: "₦100k+", desc: "Money miss road" },
   ];
 
   const tones = [
@@ -58,9 +58,9 @@ export function Step4BudgetTone({ data, updateFields }: StepProps) {
         </div>
 
         {/* Tone Selection */}
-        <div className="space-y-3">
-          <Label className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-christmas-gold" />
+        <div className="space-y-4">
+          <Label className="flex items-center gap-2 text-lg font-bold text-white">
+            <Sparkles className="w-5 h-5 text-christmas-gold" />
             What's the vibe?
           </Label>
           <div className="flex flex-wrap gap-2">
