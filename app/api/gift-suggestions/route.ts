@@ -38,6 +38,15 @@ export async function POST(req: Request) {
 
     const budgetText = BUDGET_MAPPING[payload.budget] || payload.budget;
 
+    // Add randomness to the prompt to prevent caching/repetition
+    const randomFocus = [
+      "Focus on a very specific detail from their 'Bad Things' list.",
+      "Be extra dramatic and chaotic today.",
+      "Focus on their 'Good Things' and reward them unexpectedly.",
+      "Suggest something slightly unhinged but safe.",
+      "Focus on the 'Vibe' they selected above all else."
+    ][Math.floor(Math.random() * 5)];
+
     const prompt = `
       You are a hilarious, no-nonsense Nigerian Christmas Gift Advisor. 🇳🇬
       
@@ -53,14 +62,19 @@ export async function POST(req: Request) {
       Desired Tone: ${payload.tonePreference}
       Keep it Kind: ${payload.keepKind}
       
-      Task: Generate 3-6 gift suggestions based on their "karma" this year.
+      Current Mood/Instruction: ${randomFocus}
+      
+      Task: Generate EXACTLY 3 gift suggestions based on their "karma" this year.
       
       Guidelines:
-      - **Persona**: Speak with Nigerian flair! Use Pidgin English phrases (e.g., "Omo", "Dey play", "Sapa", "Wahala", "Jaiye", "Detty December") but keep it readable. Be expressive and dramatic.
-      - **Context**: Make suggestions culturally relevant to Nigeria (e.g., Jollof rice, Generator, Lagos traffic, Owambe, Ankara, Chin-chin, Airtime).
-      - **Practicality**: PRIORITIZE gifts that are actually buyable or practical. Even funny gifts should be physical items if possible.
-      - If Karma is low and Tone is "petty", suggest safe but annoying gifts (e.g., Empty ice cream tub with stew inside, fake alert, N50 airtime).
-      - If Karma is high and Tone is "heartfelt", suggest meaningful gifts (e.g., Bag of Rice, customized throw pillow, spa date for Lekki traffic stress).
+      Guidelines:
+      - **Persona**: You are a witty, worldly Gift Advisor with Nigerian roots. 🌍🇳🇬 You understand global trends but can drop a subtle Nigerian reference when it fits. You don't force Pidgin, but you get the vibe.
+      - **Context**: Suggestions should be universally appealing but relatable to a Nigerian living anywhere (e.g., "A good Power Bank" is universal but hits different in Nigeria).
+      - **STRICT PRACTICALITY**: Every suggestion MUST be a tangible, physical item that can be bought in a store or ordered online. NO abstract concepts (like "A hug"), NO "days out" unless it's a specific voucher. If it cannot be wrapped, do not suggest it.
+      - **UNIQUENESS**: "Different million of suggestion". Do not use generic templates. If the user input is unique, the gift MUST be unique. Avoid repeating the same "Bag of Rice" or "Airtime" unless it's a perfect fit.
+      - **Specificity**: Do NOT suggest generic items like "Spa Day" or "Perfume" unless specifically relevant to the input. Use the "Good Things" and "Bad Things" fields to tailor the gift. If they said they "Stole my wig", suggest "Wig Glue" or "Security Camera".
+      - If Karma is low and Tone is "petty", suggest safe but annoying gifts (e.g., A puzzle with missing pieces, a loud alarm clock, cheap perfume).
+      - If Karma is high and Tone is "heartfelt", suggest meaningful gifts (e.g., Quality noise-canceling headphones, a personalized journal, a spa set).
       - If Tone is "stupid", suggest funny/gag gifts.
       - ALWAYS respect the "Keep it Kind" flag.
       - Price range should match the budget.
@@ -72,6 +86,7 @@ export async function POST(req: Request) {
       model: openai("gpt-4o"),
       schema: giftSuggestionSchema,
       prompt: prompt,
+      temperature: 0.9, // Increase creativity
     });
 
     return Response.json(result.object);
@@ -83,28 +98,28 @@ export async function POST(req: Request) {
     return Response.json({
       suggestions: [
         {
-          title: "Empty Ice Cream Bowl (With Stew)",
-          description: "The ultimate Nigerian betrayal. Looks like vanilla, smells like Egusi.",
-          tone: "petty",
-          price_range: "₦0",
+          title: "High-Capacity Power Bank (20,000mAh)",
+          description: "Universal survival tool. Whether for travel or 'NEPA' issues, this never fails.",
+          tone: "practical",
+          price_range: "₦15,000 - ₦25,000",
           effort_level: "low",
-          reasoning: "They need to learn that not everything that glitters is gold.",
+          reasoning: "Practical, reliable, and saves them from the anxiety of a dead battery.",
         },
         {
-          title: "Chin-Chin That Can Break Teeth",
-          description: "Rock-hard fried dough. Tasty but dangerous. Dental plan not included.",
+          title: "Customized 'Face on Socks'",
+          description: "Put your face (or theirs) on a pair of socks. It's weird, it's funny, it's perfect.",
           tone: "stupid",
-          price_range: "₦2,000",
-          effort_level: "low",
-          reasoning: "For the strong-jawed friend who talks too much.",
+          price_range: "₦5,000 - ₦10,000",
+          effort_level: "medium",
+          reasoning: "A hilarious reminder of you that they literally have to walk in.",
         },
         {
-          title: "Full Bag of Rice (50kg)",
-          description: "The supreme currency of love in this economy. Better than Bitcoin.",
-          tone: "heartfelt",
-          price_range: "₦80,000+",
-          effort_level: "high",
-          reasoning: "You really love this person. This is a marriage proposal level gift.",
+          title: "Luxury Scented Candle Set",
+          description: "Not just any candle—the type that smells like 'Rich Aunty' vibes.",
+          tone: "luxurious",
+          price_range: "₦25,000+",
+          effort_level: "low",
+          reasoning: "A universal sign of relaxation and self-care. Everyone loves smelling good.",
         },
       ]
     });

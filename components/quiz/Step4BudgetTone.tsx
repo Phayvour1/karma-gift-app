@@ -57,7 +57,6 @@ export function Step4BudgetTone({ data, updateFields }: StepProps) {
           </div>
         </div>
 
-        {/* Tone Selection */}
         <div className="space-y-4">
           <Label className="flex items-center gap-2 text-lg font-bold text-white">
             <Sparkles className="w-5 h-5 text-christmas-gold" />
