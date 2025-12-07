@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 import { SnowEffect } from "@/components/SnowEffect";
@@ -26,6 +27,7 @@ export default function RootLayout({
       >
         <SnowEffect />
         {children}
+        <Analytics />
       </body>
     </html>
   );
